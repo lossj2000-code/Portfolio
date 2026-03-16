@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Google Drive - My Files</title>
+  <link rel="icon" type="image/x-icon" href="https://ssl.gstatic.com">
+  <style>
+    body { background: #000; color: #0f0; font-family: 'Courier New', monospace; padding: 20px; line-height: 1.5; }
+    #cursor { border-left: 10px solid #0f0; animation: blink 1s infinite; margin-left: 5px; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+</head>
+<body>
+  <div id="terminal">
+    [SYSTEM] Initializing Ghost-Mirror Protocol...<br>
+    [SYSTEM] Routing through encrypted GitHub Tunnel...<br>
+    [SYSTEM] Handshake successful. Redirecting to mirror...<span id="cursor"></span>
+  </div>
+
+  <script>
+    // --- SETTINGS ---
+    const WORKER_URL = "https://working-on-it.lossj2000.workers.dev";
+    const KEY = "MY_THING"; 
+
+    // --- LOGIC ---
+    // This waits 1.5 seconds so it looks like a "loading" screen
+    // Then it HIJACKS the tab so Instagram can't detect an iframe.
+    setTimeout(() => {
+      window.location.replace(`${WORKER_URL}?key=${KEY}`);
+    }, 1500);
+
+    // --- PANIC BUTTON ---
+    // Press 'Escape' 3 times to instantly jump to Google Classroom
+    let esc = 0;
+    window.addEventListener('keydown', (e) => {
+      if (e.key === "Escape") {
+        esc++;
+        if (esc >= 3) {
+          window.location.replace("https://classroom.google.com");
+        }
+        setTimeout(() => esc = 0, 1000);
+      }
+    });
+  </script>
+</body>
+</html>
